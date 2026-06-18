@@ -3,253 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K-Foodie Premium | Kyungmin Campus Food Delivery</title>
+    <title>K-Foodie Ultra Premium | Kyungmin Campus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #ff4757;
-            --primary-hover: #e84118;
+            --primary-glow: rgba(255, 71, 87, 0.3);
             --secondary: #2ed573;
-            --dark: #2f3542;
-            --light-bg: #f5f6fa;
-            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --secondary-glow: rgba(46, 213, 115, 0.25);
+            --bg-dark: #0f111a;
+            --bg-card: rgba(26, 29, 46, 0.65);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f1f2f6;
+            --text-muted: #a4b0be;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         body {
-            background-color: var(--light-bg);
-            color: var(--dark);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 71, 87, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(46, 213, 115, 0.03) 0%, transparent 40%);
+            background-attachment: fixed;
         }
 
-        /* Hero Section */
+        /* Header / Hero Section */
         .hero {
-            background: linear-gradient(135deg, rgba(255, 71, 87, 0.85), rgba(232, 65, 24, 0.9)), 
-                        url('https://images.unsplash.com/photo-1498654896293-37aaea113fd9?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
-            color: white;
-            padding: 90px 20px;
             text-align: center;
+            padding: 80px 20px 60px 20px;
             position: relative;
-            border-bottom-left-radius: 40px;
-            border-bottom-right-radius: 40px;
-            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.15);
         }
 
         .hero h1 {
-            font-size: 42px;
+            font-size: 46px;
             font-weight: 800;
-            margin-bottom: 15px;
-            letter-spacing: -0.5px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff 0%, #ff4757 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             text-transform: uppercase;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 16px;
         }
 
         .hero p {
-            font-size: 16px;
-            opacity: 0.95;
-            max-width: 600px;
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 580px;
             margin: 0 auto 35px auto;
             line-height: 1.6;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
         }
 
-        .search-bar-container {
-            max-width: 500px;
+        .search-container {
+            max-width: 480px;
             margin: 0 auto;
             position: relative;
         }
 
         .search-bar {
             width: 100%;
-            padding: 18px 28px;
+            padding: 16px 26px 16px 54px;
             border-radius: 30px;
-            border: none;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
             outline: none;
-            font-size: 15px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            font-size: 14.5px;
+            color: white;
             transition: var(--transition);
         }
-        
-        .search-bar:focus {
-            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.25);
+
+        .search-container::before {
+            content: '🔍';
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            opacity: 0.6;
         }
 
-        /* Main App Layout */
+        .search-bar:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 25px var(--primary-glow);
+        }
+
+        /* Layout Grid */
         .main-layout {
             max-width: 1300px;
-            margin: 40px auto;
-            padding: 0 20px;
+            margin: 0 auto 60px auto;
+            padding: 0 24px;
             display: grid;
-            grid-template-columns: 1fr 360px;
-            gap: 35px;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
         }
 
-        @media (max-width: 992px) {
-            .main-layout {
-                grid-template-columns: 1fr;
-            }
-            .cart-sidebar {
-                position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                background: white;
-                z-index: 1000;
-                box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
-                max-height: 60vh;
-                border-radius: 20px 20px 0 0 !important;
-                display: none;
-            }
-            .mobile-cart-toggle {
-                display: block !important;
-            }
-        }
-
-        /* Filter Section */
+        /* Categories Filter */
         .filter-section {
             margin-bottom: 35px;
         }
 
         .section-title {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 700;
             margin-bottom: 20px;
-            position: relative;
-            padding-left: 15px;
             letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .section-title::before {
             content: '';
-            position: absolute;
-            left: 0;
-            top: 5px;
-            width: 5px;
-            height: 22px;
-            background-color: var(--primary);
-            border-radius: 3px;
+            width: 4px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 2px;
+            display: inline-block;
         }
 
         .filter-buttons {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .filter-btn {
-            background-color: white;
-            border: 1px solid #e1e2e6;
-            color: #57606f;
-            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 12px 22px;
             border-radius: 14px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13.5px;
+            backdrop-filter: blur(10px);
             transition: var(--transition);
         }
 
         .filter-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            color: white;
+            border-color: rgba(255,255,255,0.2);
             transform: translateY(-2px);
         }
 
         .filter-btn.active {
-            background-color: var(--primary);
+            background: var(--primary);
             border-color: var(--primary);
             color: white;
-            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.25);
+            box-shadow: 0 8px 20px var(--primary-glow);
         }
 
-        /* Food Grid */
+        /* Food Grid Layout */
         .food-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
+            gap: 25px;
         }
 
         .food-card {
-            background-color: white;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
             transition: var(--transition);
-            border: 1px solid rgba(0,0,0,0.02);
             display: flex;
             flex-direction: column;
         }
 
         .food-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(-6px);
+            border-color: rgba(255, 71, 87, 0.4);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
         }
 
         .image-container {
             position: relative;
             width: 100%;
-            height: 210px;
+            height: 190px;
             overflow: hidden;
-            background-color: #eee;
         }
 
         .food-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .food-card:hover .food-img {
-            transform: scale(1.08);
+            transform: scale(1.06);
         }
 
         .food-tag {
             position: absolute;
-            top: 15px;
-            right: 15px;
-            background: rgba(255, 255, 255, 0.92);
-            padding: 5px 14px;
+            top: 14px;
+            right: 14px;
+            background: rgba(15, 17, 26, 0.75);
+            border: 1px solid var(--border-color);
+            padding: 5px 12px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 700;
             color: var(--primary);
             backdrop-filter: blur(5px);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
         .food-info {
-            padding: 24px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
 
         .food-name {
-            font-size: 20px;
+            font-size: 18.5px;
             font-weight: 700;
-            color: #1e272e;
+            color: white;
             margin-bottom: 4px;
         }
 
         .food-kr-name {
-            font-size: 13px;
-            color: #a4b0be;
+            font-size: 12.5px;
+            color: var(--text-muted);
             font-style: italic;
-            margin-bottom: 14px;
-            font-weight: 500;
+            margin-bottom: 12px;
         }
 
         .food-desc {
-            font-size: 13.5px;
-            color: #747d8c;
+            font-size: 13px;
+            color: #b3bccc;
             line-height: 1.5;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             flex-grow: 1;
         }
 
@@ -257,24 +252,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 18px;
-            border-top: 1px dashed #f1f2f6;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .food-price {
-            font-size: 21px;
+            font-size: 19px;
             font-weight: 800;
             color: var(--primary);
         }
 
         .add-btn {
-            background-color: var(--dark);
-            color: white;
+            background-color: white;
+            color: var(--bg-dark);
             border: none;
-            width: 42px;
-            height: 42px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            font-size: 22px;
+            font-size: 20px;
+            font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -284,43 +280,45 @@
 
         .add-btn:hover {
             background-color: var(--primary);
-            transform: rotate(90deg);
-            box-shadow: 0 5px 12px rgba(255, 71, 87, 0.3);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px var(--primary-glow);
         }
 
-        /* Cart Sidebar */
+        /* Modern Glass Sidebar Cart */
         .cart-sidebar {
-            background-color: white;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             border-radius: 28px;
-            padding: 28px;
-            box-shadow: var(--card-shadow);
+            padding: 26px;
+            backdrop-filter: blur(10px);
             height: fit-content;
             position: sticky;
-            top: 40px;
-            border: 1px solid rgba(0,0,0,0.01);
+            top: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
         }
 
         .cart-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 22px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #f5f6fa;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .cart-title {
-            font-size: 19px;
+            font-size: 17px;
             font-weight: 700;
+            color: white;
         }
 
         .clear-cart-btn {
             background: none;
             border: none;
-            color: #a4b0be;
-            font-size: 13px;
+            color: var(--text-muted);
+            font-size: 12.5px;
             cursor: pointer;
-            font-weight: 500;
             transition: color 0.2s;
         }
 
@@ -329,58 +327,115 @@
         }
 
         .cart-items-list {
-            max-height: 300px;
+            max-height: 290px;
             overflow-y: auto;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
+            padding-right: 5px;
+        }
+
+        /* Custom Scrollbar for Cart */
+        .cart-items-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .cart-items-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
         }
 
         .cart-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 0;
-            border-bottom: 1px solid #fdfdfe;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .cart-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
 
         .cart-item-name {
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 600;
+            color: white;
         }
 
         .cart-item-price {
-            font-size: 14.5px;
+            font-size: 12.5px;
             color: var(--primary);
             font-weight: 700;
         }
 
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .item-qty {
+            font-size: 13px;
+            font-weight: 700;
+            min-width: 14px;
+            text-align: center;
+        }
+
         .cart-empty-state {
             text-align: center;
-            color: #a4b0be;
-            padding: 45px 0;
-            font-size: 14px;
-            line-height: 1.5;
+            color: var(--text-muted);
+            padding: 50px 0;
+            font-size: 13.5px;
+            line-height: 1.6;
         }
 
         .cart-summary {
-            background-color: #f8f9fa;
-            padding: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 16px;
             border-radius: 20px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 12px;
-            font-size: 14px;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            color: var(--text-muted);
         }
 
         .summary-row.total {
             margin-bottom: 0;
             padding-top: 12px;
-            border-top: 1px dashed #e1e2e6;
-            font-size: 17px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            font-size: 16px;
             font-weight: 700;
+            color: white;
         }
 
         .checkout-btn {
@@ -388,56 +443,47 @@
             background-color: var(--secondary);
             color: white;
             border: none;
-            padding: 18px;
-            border-radius: 18px;
-            font-size: 16px;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
             font-weight: 700;
             cursor: pointer;
             transition: var(--transition);
-            box-shadow: 0 6px 20px rgba(46, 213, 115, 0.25);
+            box-shadow: 0 6px 20px var(--secondary-glow);
         }
 
         .checkout-btn:hover {
             background-color: #26af5f;
             transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 213, 115, 0.4);
         }
 
-        .mobile-cart-toggle {
-            display: none;
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: var(--primary);
-            color: white;
-            padding: 15px 25px;
-            border-radius: 30px;
-            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4);
-            font-weight: 700;
-            z-index: 999;
-            cursor: pointer;
+        @media (max-width: 992px) {
+            .main-layout { grid-template-columns: 1fr; gap: 30px; }
+            .cart-sidebar { position: static; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Hero Section -->
+    <!-- Header Section -->
     <div class="hero">
         <h1>K-Foodie Premium</h1>
         <p>Hệ thống số hóa thực đơn và đặt món thông minh quanh Campus trường Kyungmin dành riêng cho du học sinh quốc tế.</p>
-        <div class="search-bar-container">
-            <input type="text" class="search-bar" id="searchInput" onkeyup="searchFood()" placeholder="🔍 Tìm kiếm món ăn hoặc tên tiếng Hàn...">
+        <div class="search-container">
+            <input type="text" class="search-bar" id="searchInput" onkeyup="searchFood()" placeholder="Tìm kiếm tên món ăn hoặc tên tiếng Hàn...">
         </div>
     </div>
 
-    <!-- Main Layout -->
+    <!-- Main Content Layout -->
     <div class="main-layout">
         
-        <!-- Menu Content -->
+        <!-- Cột thực đơn bên trái -->
         <div>
             <div class="filter-section">
                 <h2 class="section-title">Khám Phá Danh Mục</h2>
                 <div class="filter-buttons">
-                    <button class="filter-btn active" onclick="filterFood('all', this)">✨ Tất cả món</button>
+                    <button class="filter-btn active" onclick="filterFood('all', this)">✨ Tất cả</button>
                     <button class="filter-btn" onclick="filterFood('rice', this)">🍚 Cơm & Món Chính</button>
                     <button class="filter-btn" onclick="filterFood('noodle', this)">🍜 Mì & Súp Cay</button>
                     <button class="filter-btn" onclick="filterFood('snack', this)">🍢 Ăn Vặt Đường Phố</button>
@@ -447,7 +493,7 @@
             <h2 class="section-title">Thực Đơn Hôm Nay</h2>
             <div class="food-grid" id="foodGrid">
                 
-                <!-- Món 1: Bibimbap -->
+                <!-- Món 1 -->
                 <div class="food-card" data-category="rice">
                     <div class="image-container">
                         <img class="food-img" src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=500&q=80" alt="Bibimbap">
@@ -458,13 +504,13 @@
                         <div class="food-kr-name">비빔밥 (Bibimbap)</div>
                         <p class="food-desc">Cơm nóng lòng đá kèm rau xào thịt bò, trứng ốp la béo ngậy trộn cùng nước sốt ớt cay ngọt thượng hạng.</p>
                         <div class="food-bottom">
-                            <span class="food-price" data-price="7000">7,000 ₩</span>
+                            <span class="food-price">7,000 ₩</span>
                             <button class="add-btn" onclick="addToCart('Cơm Trộn Bibimbap', 7000)">+</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Món 2: Rabokki -->
+                <!-- Món 2 -->
                 <div class="food-card" data-category="noodle">
                     <div class="image-container">
                         <img class="food-img" src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=500&q=80" alt="Rabokki">
@@ -475,13 +521,13 @@
                         <div class="food-kr-name">라볶이 (Rabokki)</div>
                         <p class="food-desc">Sự kết hợp hoàn hảo giữa sợi mì ramen dai giòn, bánh gạo tokbokki siêu dẻo và chả cá trong nước sốt cay đậm đà.</p>
                         <div class="food-bottom">
-                            <span class="food-price" data-price="5500">5,500 ₩</span>
+                            <span class="food-price">5,500 ₩</span>
                             <button class="add-btn" onclick="addToCart('Mì Cay Bánh Gạo', 5500)">+</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Món 3: Gimbap -->
+                <!-- Món 3 -->
                 <div class="food-card" data-category="rice">
                     <div class="image-container">
                         <img class="food-img" src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80" alt="Gimbap">
@@ -492,13 +538,13 @@
                         <div class="food-kr-name">김밥 (Gimbap)</div>
                         <p class="food-desc">Cuộn cơm lá kim truyền thống đầy đặn nhân củ cải muối, trứng rán, cà rốt, xúc xích và rau xanh thanh mát.</p>
                         <div class="food-bottom">
-                            <span class="food-price" data-price="3500">3,500 ₩</span>
+                            <span class="food-price">3,500 ₩</span>
                             <button class="add-btn" onclick="addToCart('Cơm Cuộn Rong Biển', 3500)">+</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Món 4: Sundubu -->
+                <!-- Món 4 -->
                 <div class="food-card" data-category="noodle">
                     <div class="image-container">
                         <img class="food-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Sundubu">
@@ -509,13 +555,13 @@
                         <div class="food-kr-name">순두부찌개 (Sundubu)</div>
                         <p class="food-desc">Canh súp hầm đậu hũ siêu mềm mướt, nước hầm hải sản tươi ngọt cay nồng, ăn kèm cơm trắng nóng hổi cực đỉnh.</p>
                         <div class="food-bottom">
-                            <span class="food-price" data-price="8000">8,000 ₩</span>
+                            <span class="food-price">8,000 ₩</span>
                             <button class="add-btn" onclick="addToCart('Canh Đậu Hũ Non', 8000)">+</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Món 5: Tteokbokki -->
+                <!-- Món 5 -->
                 <div class="food-card" data-category="snack">
                     <div class="image-container">
                         <img class="food-img" src="https://images.unsplash.com/photo-1496116211225-793530dc2ecf?auto=format&fit=crop&w=500&q=80" alt="Tteokbokki">
@@ -526,13 +572,13 @@
                         <div class="food-kr-name">떡볶이 (Tteokbokki)</div>
                         <p class="food-desc">Món ăn đường phố quốc dân với từng thỏi bánh gạo dẻo dai đẫm trong sốt ớt đỏ chuẩn vị Hàn Quốc.</p>
                         <div class="food-bottom">
-                            <span class="food-price" data-price="4000">4,000 ₩</span>
+                            <span class="food-price">4,000 ₩</span>
                             <button class="add-btn" onclick="addToCart('Bánh Gạo Sốt Cay', 4000)">+</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Món 6: Fried Chicken -->
+                <!-- Món 6 -->
                 <div class="food-card" data-category="rice">
                     <div class="image-container">
                         <img class="food-img" src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=500&q=80" alt="Chicken">
@@ -543,7 +589,7 @@
                         <div class="food-kr-name">양념치킨덮밥</div>
                         <p class="food-desc">Gà phi lê chiên giòn rụm, áo đều lớp sốt gia vị ngọt cay kiểu Hàn, phủ trên bát cơm trắng dẻo thơm.</p>
                         <div class="food-bottom">
-                            <span class="food-price" data-price="7500">7,500 ₩</span>
+                            <span class="food-price">7,500 ₩</span>
                             <button class="add-btn" onclick="addToCart('Cơm Gà Chiên Sốt Cay', 7500)">+</button>
                         </div>
                     </div>
@@ -552,8 +598,8 @@
             </div>
         </div>
 
-        <!-- Sidebar Cart -->
-        <div class="cart-sidebar" id="cartSidebar">
+        <!-- Cột Giỏ Hàng Thủy Tinh Bên Phải -->
+        <div class="cart-sidebar">
             <div class="cart-header">
                 <div class="cart-title">🛒 Đơn Hàng Của Bạn</div>
                 <button class="clear-cart-btn" onclick="clearCart()">Xóa tất cả</button>
@@ -561,7 +607,7 @@
             
             <div class="cart-items-list" id="cartItemsList">
                 <div class="cart-empty-state" id="cartEmptyState">
-                    Chưa có món nào được chọn.<br>Vui lòng bấm dấu (+) để thêm món ăn.
+                    Chưa có món ăn nào.<br>Vui lòng chọn dấu (+) để thêm món.
                 </div>
             </div>
 
@@ -571,7 +617,7 @@
                     <span id="subtotalPrice">0 ₩</span>
                 </div>
                 <div class="summary-row">
-                    <span>Phí giao hàng quanh campus:</span>
+                    <span>Phí ship quanh Campus:</span>
                     <span id="deliveryPrice">0 ₩</span>
                 </div>
                 <div class="summary-row total">
@@ -585,21 +631,29 @@
 
     </div>
 
-    <!-- Mobile Button -->
-    <div class="mobile-cart-toggle" id="mobileCartToggle" onclick="toggleCartMobile()">
-        🛒 Giỏ hàng (<span id="mobileCount">0</span>)
-    </div>
-
     <script>
-        let cart = [];
+        let cart = {};
 
         function addToCart(name, price) {
-            cart.push({name: name, price: price});
+            if (cart[name]) {
+                cart[name].qty += 1;
+            } else {
+                cart[name] = { price: price, qty: 1 };
+            }
+            updateCartUI();
+        }
+
+        function changeQty(name, amount) {
+            if (!cart[name]) return;
+            cart[name].qty += amount;
+            if (cart[name].qty <= 0) {
+                delete cart[name];
+            }
             updateCartUI();
         }
 
         function clearCart() {
-            cart = [];
+            cart = {};
             updateCartUI();
         }
 
@@ -609,11 +663,10 @@
             const subtotalEl = document.getElementById('subtotalPrice');
             const deliveryEl = document.getElementById('deliveryPrice');
             const totalEl = document.getElementById('totalPrice');
-            const mobileCountEl = document.getElementById('mobileCount');
 
-            mobileCountEl.innerText = cart.length;
+            const itemKeys = Object.keys(cart);
 
-            if (cart.length === 0) {
+            if (itemKeys.length === 0) {
                 listContainer.innerHTML = '';
                 listContainer.appendChild(emptyState);
                 subtotalEl.innerText = '0 ₩';
@@ -625,13 +678,22 @@
             listContainer.innerHTML = '';
             let subtotal = 0;
 
-            cart.forEach((item) => {
-                subtotal += item.price;
+            itemKeys.forEach((name) => {
+                const item = cart[name];
+                subtotal += item.price * item.qty;
+                
                 const itemRow = document.createElement('div');
                 itemRow.className = 'cart-item';
                 itemRow.innerHTML = `
-                    <span class="cart-item-name">${item.name}</span>
-                    <span class="cart-item-price">${item.price.toLocaleString()} ₩</span>
+                    <div class="cart-item-info">
+                        <span class="cart-item-name">${name}</span>
+                        <span class="cart-item-price">${(item.price * item.qty).toLocaleString()} ₩</span>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="changeQty('${name}', -1)">-</button>
+                        <span class="item-qty">${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty('${name}', 1)">+</button>
+                    </div>
                 `;
                 listContainer.appendChild(itemRow);
             });
@@ -676,18 +738,8 @@
             });
         }
 
-        function toggleCartMobile() {
-            const sidebar = document.getElementById('cartSidebar');
-            if (sidebar.style.display === 'block') {
-                sidebar.style.display = 'none';
-            } else {
-                sidebar.style.display = 'block';
-                sidebar.style.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
         function checkout() {
-            if (cart.length === 0) {
+            if (Object.keys(cart).length === 0) {
                 alert('Giỏ hàng trống! Bạn vui lòng chọn món trước khi đặt nhé.');
                 return;
             }
