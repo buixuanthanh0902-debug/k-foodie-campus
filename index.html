@@ -1,677 +1,699 @@
-* {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
-    }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Foodie Premium | Kyungmin Campus Food Delivery</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --primary-hover: #e84118;
+            --secondary: #2ed573;
+            --dark: #2f3542;
+            --light-bg: #f5f6fa;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
 
-    body {
-        background-color: var(--light-bg);
-        color: var(--dark);
-        overflow-x: hidden;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+        }
 
-    /* Hero Section */
-    .hero {
-        background: linear-gradient(135deg, rgba(255, 71, 87, 0.85), rgba(232, 65, 24, 0.9)), 
-                    url('[https://images.unsplash.com/photo-1498654896293-37aaea113fd9?auto=format&fit=crop&w=1200&q=80](https://images.unsplash.com/photo-1498654896293-37aaea113fd9?auto=format&fit=crop&w=1200&q=80)') no-repeat center center/cover;
-        color: white;
-        padding: 90px 20px;
-        text-align: center;
-        position: relative;
-        border-bottom-left-radius: 40px;
-        border-bottom-right-radius: 40px;
-        box-shadow: 0 10px 25px rgba(255, 71, 87, 0.15);
-    }
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
 
-    .hero h1 {
-        font-size: 42px;
-        font-weight: 800;
-        margin-bottom: 15px;
-        letter-spacing: -0.5px;
-        text-transform: uppercase;
-        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.85), rgba(232, 65, 24, 0.9)), 
+                        url('https://images.unsplash.com/photo-1498654896293-37aaea113fd9?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.15);
+        }
 
-    .hero p {
-        font-size: 16px;
-        opacity: 0.95;
-        max-width: 600px;
-        margin: 0 auto 35px auto;
-        line-height: 1.6;
-        text-shadow: 0 1px 2px rgba(0,0,0,0.1);
-    }
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
 
-    .search-bar-container {
-        max-width: 500px;
-        margin: 0 auto;
-        position: relative;
-    }
+        .hero p {
+            font-size: 16px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 35px auto;
+            line-height: 1.6;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
 
-    .search-bar {
-        width: 100%;
-        padding: 18px 28px;
-        border-radius: 30px;
-        border: none;
-        outline: none;
-        font-size: 15px;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        transition: var(--transition);
-    }
-    
-    .search-bar:focus {
-        box-shadow: 0 8px 25px rgba(255, 71, 87, 0.25);
-    }
+        .search-bar-container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
 
-    /* Main App Layout */
-    .main-layout {
-        max-width: 1300px;
-        margin: 40px auto;
-        padding: 0 20px;
-        display: grid;
-        grid-template-columns: 1fr 360px;
-        gap: 35px;
-    }
+        .search-bar {
+            width: 100%;
+            padding: 18px 28px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+        
+        .search-bar:focus {
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.25);
+        }
 
-    @media (max-width: 992px) {
+        /* Main App Layout */
         .main-layout {
-            grid-template-columns: 1fr;
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 35px;
         }
-        .cart-sidebar {
-            position: fixed;
-            bottom: 0;
+
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .cart-sidebar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                z-index: 1000;
+                box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+                max-height: 60vh;
+                border-radius: 20px 20px 0 0 !important;
+                display: none;
+            }
+            .mobile-cart-toggle {
+                display: block !important;
+            }
+        }
+
+        /* Filter Section */
+        .filter-section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 15px;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
             left: 0;
-            right: 0;
-            background: white;
-            z-index: 1000;
-            box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
-            max-height: 60vh;
-            border-radius: 20px 20px 0 0 !important;
-            display: none;
+            top: 5px;
+            width: 5px;
+            height: 22px;
+            background-color: var(--primary);
+            border-radius: 3px;
         }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: white;
+            border: 1px solid #e1e2e6;
+            color: #57606f;
+            padding: 12px 24px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.25);
+        }
+
+        /* Food Grid */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .food-card {
+            background-color: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+            background-color: #eee;
+        }
+
+        .food-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .food-card:hover .food-img {
+            transform: scale(1.08);
+        }
+
+        .food-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .food-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .food-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e272e;
+            margin-bottom: 4px;
+        }
+
+        .food-kr-name {
+            font-size: 13px;
+            color: #a4b0be;
+            font-style: italic;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .food-desc {
+            font-size: 13.5px;
+            color: #747d8c;
+            line-height: 1.5;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+        .food-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            border-top: 1px dashed #f1f2f6;
+        }
+
+        .food-price {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .add-btn {
+            background-color: var(--dark);
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .add-btn:hover {
+            background-color: var(--primary);
+            transform: rotate(90deg);
+            box-shadow: 0 5px 12px rgba(255, 71, 87, 0.3);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            background-color: white;
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 40px;
+            border: 1px solid rgba(0,0,0,0.01);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f5f6fa;
+        }
+
+        .cart-title {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .clear-cart-btn {
+            background: none;
+            border: none;
+            color: #a4b0be;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .clear-cart-btn:hover {
+            color: var(--primary);
+        }
+
+        .cart-items-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 22px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #fdfdfe;
+        }
+
+        .cart-item-name {
+            font-size: 14.5px;
+            font-weight: 600;
+        }
+
+        .cart-item-price {
+            font-size: 14.5px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-empty-state {
+            text-align: center;
+            color: #a4b0be;
+            padding: 45px 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .cart-summary {
+            background-color: #f8f9fa;
+            padding: 18px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-row.total {
+            margin-bottom: 0;
+            padding-top: 12px;
+            border-top: 1px dashed #e1e2e6;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(46, 213, 115, 0.25);
+        }
+
+        .checkout-btn:hover {
+            background-color: #26af5f;
+            transform: translateY(-2px);
+        }
+
         .mobile-cart-toggle {
-            display: block !important;
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4);
+            font-weight: 700;
+            z-index: 999;
+            cursor: pointer;
         }
-    }
+    </style>
+</head>
+<body>
 
-    /* Filter Section */
-    .filter-section {
-        margin-bottom: 35px;
-    }
-
-    .section-title {
-        font-size: 24px;
-        font-weight: 700;
-        margin-bottom: 20px;
-        position: relative;
-        padding-left: 15px;
-        letter-spacing: -0.3px;
-    }
-
-    .section-title::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 5px;
-        width: 5px;
-        height: 22px;
-        background-color: var(--primary);
-        border-radius: 3px;
-    }
-
-    .filter-buttons {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .filter-btn {
-        background-color: white;
-        border: 1px solid #e1e2e6;
-        color: #57606f;
-        padding: 12px 24px;
-        border-radius: 14px;
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 14px;
-        transition: var(--transition);
-    }
-
-    .filter-btn:hover {
-        border-color: var(--primary);
-        color: var(--primary);
-        transform: translateY(-2px);
-    }
-
-    .filter-btn.active {
-        background-color: var(--primary);
-        border-color: var(--primary);
-        color: white;
-        box-shadow: 0 8px 20px rgba(255, 71, 87, 0.25);
-    }
-
-    /* Food Grid */
-    .food-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 30px;
-    }
-
-    .food-card {
-        background-color: white;
-        border-radius: 24px;
-        overflow: hidden;
-        box-shadow: var(--card-shadow);
-        transition: var(--transition);
-        border: 1px solid rgba(0,0,0,0.02);
-        display: flex;
-        flex-direction: column;
-    }
-
-    .food-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-    }
-
-    .image-container {
-        position: relative;
-        width: 100%;
-        height: 210px;
-        overflow: hidden;
-        background-color: #eee;
-    }
-
-    .food-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s ease;
-    }
-
-    .food-card:hover .food-img {
-        transform: scale(1.08);
-    }
-
-    .food-tag {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        background: rgba(255, 255, 255, 0.92);
-        padding: 5px 14px;
-        border-radius: 20px;
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--primary);
-        backdrop-filter: blur(5px);
-        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    }
-
-    .food-info {
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-    }
-
-    .food-name {
-        font-size: 20px;
-        font-weight: 700;
-        color: #1e272e;
-        margin-bottom: 4px;
-    }
-
-    .food-kr-name {
-        font-size: 13px;
-        color: #a4b0be;
-        font-style: italic;
-        margin-bottom: 14px;
-        font-weight: 500;
-    }
-
-    .food-desc {
-        font-size: 13.5px;
-        color: #747d8c;
-        line-height: 1.5;
-        margin-bottom: 22px;
-        flex-grow: 1;
-    }
-
-    .food-bottom {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 18px;
-        border-top: 1px dashed #f1f2f6;
-    }
-
-    .food-price {
-        font-size: 21px;
-        font-weight: 800;
-        color: var(--primary);
-    }
-
-    .add-btn {
-        background-color: var(--dark);
-        color: white;
-        border: none;
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        font-size: 22px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: var(--transition);
-    }
-
-    .add-btn:hover {
-        background-color: var(--primary);
-        transform: rotate(90deg);
-        box-shadow: 0 5px 12px rgba(255, 71, 87, 0.3);
-    }
-
-    /* Cart Sidebar */
-    .cart-sidebar {
-        background-color: white;
-        border-radius: 28px;
-        padding: 28px;
-        box-shadow: var(--card-shadow);
-        height: fit-content;
-        position: sticky;
-        top: 40px;
-        border: 1px solid rgba(0,0,0,0.01);
-    }
-
-    .cart-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 22px;
-        padding-bottom: 15px;
-        border-bottom: 2px solid #f5f6fa;
-    }
-
-    .cart-title {
-        font-size: 19px;
-        font-weight: 700;
-    }
-
-    .clear-cart-btn {
-        background: none;
-        border: none;
-        color: #a4b0be;
-        font-size: 13px;
-        cursor: pointer;
-        font-weight: 500;
-        transition: color 0.2s;
-    }
-
-    .clear-cart-btn:hover {
-        color: var(--primary);
-    }
-
-    .cart-items-list {
-        max-height: 300px;
-        overflow-y: auto;
-        margin-bottom: 22px;
-    }
-
-    .cart-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 14px 0;
-        border-bottom: 1px solid #fdfdfe;
-    }
-
-    .cart-item-name {
-        font-size: 14.5px;
-        font-weight: 600;
-    }
-
-    .cart-item-price {
-        font-size: 14.5px;
-        color: var(--primary);
-        font-weight: 700;
-    }
-
-    .cart-empty-state {
-        text-align: center;
-        color: #a4b0be;
-        padding: 45px 0;
-        font-size: 14px;
-        line-height: 1.5;
-    }
-
-    .cart-summary {
-        background-color: #f8f9fa;
-        padding: 18px;
-        border-radius: 20px;
-        margin-bottom: 22px;
-    }
-
-    .summary-row {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 12px;
-        font-size: 14px;
-    }
-
-    .summary-row.total {
-        margin-bottom: 0;
-        padding-top: 12px;
-        border-top: 1px dashed #e1e2e6;
-        font-size: 17px;
-        font-weight: 700;
-    }
-
-    .checkout-btn {
-        width: 100%;
-        background-color: var(--secondary);
-        color: white;
-        border: none;
-        padding: 18px;
-        border-radius: 18px;
-        font-size: 16px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: var(--transition);
-        box-shadow: 0 6px 20px rgba(46, 213, 115, 0.25);
-    }
-
-    .checkout-btn:hover {
-        background-color: #26af5f;
-        transform: translateY(-2px);
-    }
-
-    .mobile-cart-toggle {
-        display: none;
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background-color: var(--primary);
-        color: white;
-        padding: 15px 25px;
-        border-radius: 30px;
-        box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4);
-        font-weight: 700;
-        z-index: 999;
-        cursor: pointer;
-    }
-</style>
-<!-- Hero Section -->
-<div class="hero">
-    <h1>K-Foodie Premium</h1>
-    <p>Hệ thống số hóa thực đơn và đặt món thông minh quanh Campus trường Kyungmin dành riêng cho du học sinh quốc tế.</p>
-    <div class="search-bar-container">
-        <input type="text" class="search-bar" id="searchInput" onkeyup="searchFood()" placeholder="🔍 Tìm kiếm món ăn hoặc tên tiếng Hàn...">
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>K-Foodie Premium</h1>
+        <p>Hệ thống số hóa thực đơn và đặt món thông minh quanh Campus trường Kyungmin dành riêng cho du học sinh quốc tế.</p>
+        <div class="search-bar-container">
+            <input type="text" class="search-bar" id="searchInput" onkeyup="searchFood()" placeholder="🔍 Tìm kiếm món ăn hoặc tên tiếng Hàn...">
+        </div>
     </div>
-</div>
 
-<!-- Main Layout -->
-<div class="main-layout">
-    
-    <!-- Menu Content -->
-    <div>
-        <div class="filter-section">
-            <h2 class="section-title">Khám Phá Danh Mục</h2>
-            <div class="filter-buttons">
-                <button class="filter-btn active" onclick="filterFood('all', this)">✨ Tất cả món</button>
-                <button class="filter-btn" onclick="filterFood('rice', this)">🍚 Cơm & Món Chính</button>
-                <button class="filter-btn" onclick="filterFood('noodle', this)">🍜 Mì & Súp Cay</button>
-                <button class="filter-btn" onclick="filterFood('snack', this)">🍢 Ăn Vặt Đường Phố</button>
+    <!-- Main Layout -->
+    <div class="main-layout">
+        
+        <!-- Menu Content -->
+        <div>
+            <div class="filter-section">
+                <h2 class="section-title">Khám Phá Danh Mục</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterFood('all', this)">✨ Tất cả món</button>
+                    <button class="filter-btn" onclick="filterFood('rice', this)">🍚 Cơm & Món Chính</button>
+                    <button class="filter-btn" onclick="filterFood('noodle', this)">🍜 Mì & Súp Cay</button>
+                    <button class="filter-btn" onclick="filterFood('snack', this)">🍢 Ăn Vặt Đường Phố</button>
+                </div>
+            </div>
+
+            <h2 class="section-title">Thực Đơn Hôm Nay</h2>
+            <div class="food-grid" id="foodGrid">
+                
+                <!-- Món 1: Bibimbap -->
+                <div class="food-card" data-category="rice">
+                    <div class="image-container">
+                        <img class="food-img" src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=500&q=80" alt="Bibimbap">
+                        <span class="food-tag">Best Seller</span>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Cơm Trộn Bibimbap</div>
+                        <div class="food-kr-name">비빔밥 (Bibimbap)</div>
+                        <p class="food-desc">Cơm nóng lòng đá kèm rau xào thịt bò, trứng ốp la béo ngậy trộn cùng nước sốt ớt cay ngọt thượng hạng.</p>
+                        <div class="food-bottom">
+                            <span class="food-price" data-price="7000">7,000 ₩</span>
+                            <button class="add-btn" onclick="addToCart('Cơm Trộn Bibimbap', 7000)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 2: Rabokki -->
+                <div class="food-card" data-category="noodle">
+                    <div class="image-container">
+                        <img class="food-img" src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=500&q=80" alt="Rabokki">
+                        <span class="food-tag">🔥 Cay nồng</span>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Mì Cay Bánh Gạo</div>
+                        <div class="food-kr-name">라볶이 (Rabokki)</div>
+                        <p class="food-desc">Sự kết hợp hoàn hảo giữa sợi mì ramen dai giòn, bánh gạo tokbokki siêu dẻo và chả cá trong nước sốt cay đậm đà.</p>
+                        <div class="food-bottom">
+                            <span class="food-price" data-price="5500">5,500 ₩</span>
+                            <button class="add-btn" onclick="addToCart('Mì Cay Bánh Gạo', 5500)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 3: Gimbap -->
+                <div class="food-card" data-category="rice">
+                    <div class="image-container">
+                        <img class="food-img" src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80" alt="Gimbap">
+                        <span class="food-tag">⚡ Tiện lợi</span>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Cơm Cuộn Rong Biển</div>
+                        <div class="food-kr-name">김밥 (Gimbap)</div>
+                        <p class="food-desc">Cuộn cơm lá kim truyền thống đầy đặn nhân củ cải muối, trứng rán, cà rốt, xúc xích và rau xanh thanh mát.</p>
+                        <div class="food-bottom">
+                            <span class="food-price" data-price="3500">3,500 ₩</span>
+                            <button class="add-btn" onclick="addToCart('Cơm Cuộn Rong Biển', 3500)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 4: Sundubu -->
+                <div class="food-card" data-category="noodle">
+                    <div class="image-container">
+                        <img class="food-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Sundubu">
+                        <span class="food-tag">🍲 Đậm đà</span>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Canh Đậu Hũ Non</div>
+                        <div class="food-kr-name">순두부찌개 (Sundubu)</div>
+                        <p class="food-desc">Canh súp hầm đậu hũ siêu mềm mướt, nước hầm hải sản tươi ngọt cay nồng, ăn kèm cơm trắng nóng hổi cực đỉnh.</p>
+                        <div class="food-bottom">
+                            <span class="food-price" data-price="8000">8,000 ₩</span>
+                            <button class="add-btn" onclick="addToCart('Canh Đậu Hũ Non', 8000)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 5: Tteokbokki -->
+                <div class="food-card" data-category="snack">
+                    <div class="image-container">
+                        <img class="food-img" src="https://images.unsplash.com/photo-1496116211225-793530dc2ecf?auto=format&fit=crop&w=500&q=80" alt="Tteokbokki">
+                        <span class="food-tag">🍡 Phổ biến</span>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Bánh Gạo Sốt Cay</div>
+                        <div class="food-kr-name">떡볶이 (Tteokbokki)</div>
+                        <p class="food-desc">Món ăn đường phố quốc dân với từng thỏi bánh gạo dẻo dai đẫm trong sốt ớt đỏ chuẩn vị Hàn Quốc.</p>
+                        <div class="food-bottom">
+                            <span class="food-price" data-price="4000">4,000 ₩</span>
+                            <button class="add-btn" onclick="addToCart('Bánh Gạo Sốt Cay', 4000)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 6: Fried Chicken -->
+                <div class="food-card" data-category="rice">
+                    <div class="image-container">
+                        <img class="food-img" src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=500&q=80" alt="Chicken">
+                        <span class="food-tag">🍗 Giòn tan</span>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Cơm Gà Chiên Sốt Cay</div>
+                        <div class="food-kr-name">양념치킨덮밥</div>
+                        <p class="food-desc">Gà phi lê chiên giòn rụm, áo đều lớp sốt gia vị ngọt cay kiểu Hàn, phủ trên bát cơm trắng dẻo thơm.</p>
+                        <div class="food-bottom">
+                            <span class="food-price" data-price="7500">7,500 ₩</span>
+                            <button class="add-btn" onclick="addToCart('Cơm Gà Chiên Sốt Cay', 7500)">+</button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <h2 class="section-title">Thực Đơn Hôm Nay</h2>
-        <div class="food-grid" id="foodGrid">
+        <!-- Sidebar Cart -->
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <div class="cart-title">🛒 Đơn Hàng Của Bạn</div>
+                <button class="clear-cart-btn" onclick="clearCart()">Xóa tất cả</button>
+            </div>
             
-            <!-- Món 1: Bibimbap -->
-            <div class="food-card" data-category="rice">
-                <div class="image-container">
-                    <img class="food-img" src="[https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=500&q=80)" alt="Bibimbap">
-                    <span class="food-tag">Best Seller</span>
-                </div>
-                <div class="food-info">
-                    <div class="food-name">Cơm Trộn Bibimbap</div>
-                    <div class="food-kr-name">비빔밥 (Bibimbap)</div>
-                    <p class="food-desc">Cơm nóng lòng đá kèm rau xào thịt bò, trứng ốp la béo ngậy trộn cùng nước sốt ớt cay ngọt thượng hạng.</p>
-                    <div class="food-bottom">
-                        <span class="food-price" data-price="7000">7,000 ₩</span>
-                        <button class="add-btn" onclick="addToCart('Cơm Trộn Bibimbap', 7000)">+</button>
-                    </div>
+            <div class="cart-items-list" id="cartItemsList">
+                <div class="cart-empty-state" id="cartEmptyState">
+                    Chưa có món nào được chọn.<br>Vui lòng bấm dấu (+) để thêm món ăn.
                 </div>
             </div>
 
-            <!-- Món 2: Rabokki -->
-            <div class="food-card" data-category="noodle">
-                <div class="image-container">
-                    <img class="food-img" src="[https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=500&q=80)" alt="Rabokki">
-                    <span class="food-tag">🔥 Cay nồng</span>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Tạm tính:</span>
+                    <span id="subtotalPrice">0 ₩</span>
                 </div>
-                <div class="food-info">
-                    <div class="food-name">Mì Cay Bánh Gạo</div>
-                    <div class="food-kr-name">라볶이 (Rabokki)</div>
-                    <p class="food-desc">Sự kết hợp hoàn hảo giữa sợi mì ramen dai giòn, bánh gạo tokbokki siêu dẻo và chả cá trong nước sốt cay đậm đà.</p>
-                    <div class="food-bottom">
-                        <span class="food-price" data-price="5500">5,500 ₩</span>
-                        <button class="add-btn" onclick="addToCart('Mì Cay Bánh Gạo', 5500)">+</button>
-                    </div>
+                <div class="summary-row">
+                    <span>Phí giao hàng quanh campus:</span>
+                    <span id="deliveryPrice">0 ₩</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Tổng cộng:</span>
+                    <span id="totalPrice">0 ₩</span>
                 </div>
             </div>
 
-            <!-- Món 3: Gimbap -->
-            <div class="food-card" data-category="rice">
-                <div class="image-container">
-                    <img class="food-img" src="[https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80)" alt="Gimbap">
-                    <span class="food-tag">⚡ Tiện lợi</span>
-                </div>
-                <div class="food-info">
-                    <div class="food-name">Cơm Cuộn Rong Biển</div>
-                    <div class="food-kr-name">김밥 (Gimbap)</div>
-                    <p class="food-desc">Cuộn cơm lá kim truyền thống đầy đặn nhân củ cải muối, trứng rán, cà rốt, xúc xích và rau xanh thanh mát.</p>
-                    <div class="food-bottom">
-                        <span class="food-price" data-price="3500">3,500 ₩</span>
-                        <button class="add-btn" onclick="addToCart('Cơm Cuộn Rong Biển', 3500)">+</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Món 4: Sundubu -->
-            <div class="food-card" data-category="noodle">
-                <div class="image-container">
-                    <img class="food-img" src="[https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80)" alt="Sundubu">
-                    <span class="food-tag">🍲 Đậm đà</span>
-                </div>
-                <div class="food-info">
-                    <div class="food-name">Canh Đậu Hũ Non</div>
-                    <div class="food-kr-name">순두부찌개 (Sundubu)</div>
-                    <p class="food-desc">Canh súp hầm đậu hũ siêu mềm mướt, nước hầm hải sản tươi ngọt cay nồng, ăn kèm cơm trắng nóng hổi cực đỉnh.</p>
-                    <div class="food-bottom">
-                        <span class="food-price" data-price="8000">8,000 ₩</span>
-                        <button class="add-btn" onclick="addToCart('Canh Đậu Hũ Non', 8000)">+</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Món 5: Tteokbokki -->
-            <div class="food-card" data-category="snack">
-                <div class="image-container">
-                    <img class="food-img" src="[https://images.unsplash.com/photo-1496116211225-793530dc2ecf?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1496116211225-793530dc2ecf?auto=format&fit=crop&w=500&q=80)" alt="Tteokbokki">
-                    <span class="food-tag">🍡 Phổ biến</span>
-                </div>
-                <div class="food-info">
-                    <div class="food-name">Bánh Gạo Sốt Cay</div>
-                    <div class="food-kr-name">떡볶이 (Tteokbokki)</div>
-                    <p class="food-desc">Món ăn đường phố quốc dân với từng thỏi bánh gạo dẻo dai đẫm trong sốt ớt đỏ chuẩn vị Hàn Quốc.</p>
-                    <div class="food-bottom">
-                        <span class="food-price" data-price="4000">4,000 ₩</span>
-                        <button class="add-btn" onclick="addToCart('Bánh Gạo Sốt Cay', 4000)">+</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Món 6: Fried Chicken -->
-            <div class="food-card" data-category="rice">
-                <div class="image-container">
-                    <img class="food-img" src="[https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=500&q=80)" alt="Chicken">
-                    <span class="food-tag">🍗 Giòn tan</span>
-                </div>
-                <div class="food-info">
-                    <div class="food-name">Cơm Gà Chiên Sốt Cay</div>
-                    <div class="food-kr-name">양념치킨덮밥</div>
-                    <p class="food-desc">Gà phi lê chiên giòn rụm, áo đều lớp sốt gia vị ngọt cay kiểu Hàn, phủ trên bát cơm trắng dẻo thơm.</p>
-                    <div class="food-bottom">
-                        <span class="food-price" data-price="7500">7,500 ₩</span>
-                        <button class="add-btn" onclick="addToCart('Cơm Gà Chiên Sốt Cay', 7500)">+</button>
-                    </div>
-                </div>
-            </div>
-
+            <button class="checkout-btn" onclick="checkout()">Đặt hàng ngay bây giờ</button>
         </div>
+
     </div>
 
-    <!-- Sidebar Cart -->
-    <div class="cart-sidebar" id="cartSidebar">
-        <div class="cart-header">
-            <div class="cart-title">🛒 Đơn Hàng Của Bạn</div>
-            <button class="clear-cart-btn" onclick="clearCart()">Xóa tất cả</button>
-        </div>
-        
-        <div class="cart-items-list" id="cartItemsList">
-            <div class="cart-empty-state" id="cartEmptyState">
-                Chưa có món nào được chọn.<br>Vui lòng bấm dấu (+) để thêm món ăn.
-            </div>
-        </div>
-
-        <div class="cart-summary">
-            <div class="summary-row">
-                <span>Tạm tính:</span>
-                <span id="subtotalPrice">0 ₩</span>
-            </div>
-            <div class="summary-row">
-                <span>Phí giao hàng quanh campus:</span>
-                <span id="deliveryPrice">0 ₩</span>
-            </div>
-            <div class="summary-row total">
-                <span>Tổng cộng:</span>
-                <span id="totalPrice">0 ₩</span>
-            </div>
-        </div>
-
-        <button class="checkout-btn" onclick="checkout()">Đặt hàng ngay bây giờ</button>
+    <!-- Mobile Button -->
+    <div class="mobile-cart-toggle" id="mobileCartToggle" onclick="toggleCartMobile()">
+        🛒 Giỏ hàng (<span id="mobileCount">0</span>)
     </div>
 
-</div>
+    <script>
+        let cart = [];
 
-<!-- Mobile Button -->
-<div class="mobile-cart-toggle" id="mobileCartToggle" onclick="toggleCartMobile()">
-    🛒 Giỏ hàng (<span id="mobileCount">0</span>)
-</div>
+        function addToCart(name, price) {
+            cart.push({name: name, price: price});
+            updateCartUI();
+        }
 
-<script>
-    let cart = [];
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
 
-    function addToCart(name, price) {
-        cart.push({name: name, price: price});
-        updateCartUI();
-    }
+        function updateCartUI() {
+            const listContainer = document.getElementById('cartItemsList');
+            const emptyState = document.getElementById('cartEmptyState');
+            const subtotalEl = document.getElementById('subtotalPrice');
+            const deliveryEl = document.getElementById('deliveryPrice');
+            const totalEl = document.getElementById('totalPrice');
+            const mobileCountEl = document.getElementById('mobileCount');
 
-    function clearCart() {
-        cart = [];
-        updateCartUI();
-    }
+            mobileCountEl.innerText = cart.length;
 
-    function updateCartUI() {
-        const listContainer = document.getElementById('cartItemsList');
-        const emptyState = document.getElementById('cartEmptyState');
-        const subtotalEl = document.getElementById('subtotalPrice');
-        const deliveryEl = document.getElementById('deliveryPrice');
-        const totalEl = document.getElementById('totalPrice');
-        const mobileCountEl = document.getElementById('mobileCount');
+            if (cart.length === 0) {
+                listContainer.innerHTML = '';
+                listContainer.appendChild(emptyState);
+                subtotalEl.innerText = '0 ₩';
+                deliveryEl.innerText = '0 ₩';
+                totalEl.innerText = '0 ₩';
+                return;
+            }
 
-        mobileCountEl.innerText = cart.length;
-
-        if (cart.length === 0) {
             listContainer.innerHTML = '';
-            listContainer.appendChild(emptyState);
-            subtotalEl.innerText = '0 ₩';
-            deliveryEl.innerText = '0 ₩';
-            totalEl.innerText = '0 ₩';
-            return;
+            let subtotal = 0;
+
+            cart.forEach((item) => {
+                subtotal += item.price;
+                const itemRow = document.createElement('div');
+                itemRow.className = 'cart-item';
+                itemRow.innerHTML = `
+                    <span class="cart-item-name">${item.name}</span>
+                    <span class="cart-item-price">${item.price.toLocaleString()} ₩</span>
+                `;
+                listContainer.appendChild(itemRow);
+            });
+
+            let delivery = subtotal > 0 ? 1500 : 0;
+            if (subtotal >= 15000) delivery = 0;
+
+            subtotalEl.innerText = subtotal.toLocaleString() + ' ₩';
+            deliveryEl.innerText = delivery === 0 ? 'Miễn phí' : delivery.toLocaleString() + ' ₩';
+            totalEl.innerText = (subtotal + delivery).toLocaleString() + ' ₩';
         }
 
-        listContainer.innerHTML = '';
-        let subtotal = 0;
+        function filterFood(category, buttonElement) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            buttonElement.classList.add('active');
 
-        cart.forEach((item) => {
-            subtotal += item.price;
-            const itemRow = document.createElement('div');
-            itemRow.className = 'cart-item';
-            itemRow.innerHTML = `
-                <span class="cart-item-name">${item.name}</span>
-                <span class="cart-item-price">${item.price.toLocaleString()} ₩</span>
-            `;
-            listContainer.appendChild(itemRow);
-        });
+            const cards = document.querySelectorAll('.food-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
 
-        let delivery = subtotal > 0 ? 1500 : 0;
-        if (subtotal >= 15000) delivery = 0;
+        function searchFood() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.food-card');
+            
+            cards.forEach(card => {
+                const name = card.querySelector('.food-name').innerText.toLowerCase();
+                const krName = card.querySelector('.food-kr-name').innerText.toLowerCase();
+                const desc = card.querySelector('.food-desc').innerText.toLowerCase();
 
-        subtotalEl.innerText = subtotal.toLocaleString() + ' ₩';
-        deliveryEl.innerText = delivery === 0 ? 'Miễn phí' : delivery.toLocaleString() + ' ₩';
-        totalEl.innerText = (subtotal + delivery).toLocaleString() + ' ₩';
-    }
+                if (name.includes(query) || krName.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
 
-    function filterFood(category, buttonElement) {
-        const buttons = document.querySelectorAll('.filter-btn');
-        buttons.forEach(btn => btn.classList.remove('active'));
-        buttonElement.classList.add('active');
-
-        const cards = document.querySelectorAll('.food-card');
-        cards.forEach(card => {
-            if (category === 'all' || card.getAttribute('data-category') === category) {
-                card.style.display = 'flex';
+        function toggleCartMobile() {
+            const sidebar = document.getElementById('cartSidebar');
+            if (sidebar.style.display === 'block') {
+                sidebar.style.display = 'none';
             } else {
-                card.style.display = 'none';
+                sidebar.style.display = 'block';
+                sidebar.style.scrollIntoView({ behavior: 'smooth' });
             }
-        });
-    }
+        }
 
-    function searchFood() {
-        const query = document.getElementById('searchInput').value.toLowerCase();
-        const cards = document.querySelectorAll('.food-card');
-        
-        cards.forEach(card => {
-            const name = card.querySelector('.food-name').innerText.toLowerCase();
-            const krName = card.querySelector('.food-kr-name').innerText.toLowerCase();
-            const desc = card.querySelector('.food-desc').innerText.toLowerCase();
-
-            if (name.includes(query) || krName.includes(query) || desc.includes(query)) {
-                card.style.display = 'flex';
-            } else {
-                card.style.display = 'none';
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Giỏ hàng trống! Bạn vui lòng chọn món trước khi đặt nhé.');
+                return;
             }
-        });
-    }
-
-    function toggleCartMobile() {
-        const sidebar = document.getElementById('cartSidebar');
-        if (sidebar.style.display === 'block') {
-            sidebar.style.display = 'none';
-        } else {
-            sidebar.style.display = 'block';
-            sidebar.style.scrollIntoView({ behavior: 'smooth' });
+            alert('🎉 Đơn hàng đã được ghi nhận thành công và gửi tới nhà bếp quanh campus!');
+            clearCart();
         }
-    }
-
-    function checkout() {
-        if (cart.length === 0) {
-            alert('Giỏ hàng trống! Bạn vui lòng chọn món trước khi đặt nhé.');
-            return;
-        }
-        alert('🎉 Đơn hàng đã được ghi nhận thành công và gửi tới nhà bếp quanh campus!');
-        clearCart();
-    }
-</script>
+    </script>
+</body>
+</html>
